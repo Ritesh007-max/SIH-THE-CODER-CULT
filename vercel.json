@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "cleanUrls": true,
   "installCommand": "npm ci --prefix server && npm ci --prefix mobile --legacy-peer-deps",
   "buildCommand": "cd server && npx prisma generate && npm run build && cd ../mobile && npx expo export --platform web",
   "outputDirectory": "mobile/dist",
@@ -7,6 +8,9 @@
     "api/index.js": { "includeFiles": "server/src/seed/master_unified_places.json" }
   },
   "rewrites": [
-    { "source": "/api/v1/:path*", "destination": "/api/index" }
+    { "source": "/api/v1/:path*", "destination": "/api/index" },
+    { "source": "/place/:id/heritage", "destination": "/place/[id]/heritage" },
+    { "source": "/place/:id", "destination": "/place/[id]" },
+    { "source": "/itinerary/:id((?!create$)[^/]+)", "destination": "/itinerary/[id]" }
   ]
 }

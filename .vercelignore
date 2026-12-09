@@ -4,6 +4,5 @@
 **/.env*
 .git
 ml
-devtools
 docs
 datasets
