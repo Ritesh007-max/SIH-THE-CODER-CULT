@@ -42,3 +42,5 @@ ml/data/
 ml/inspect_dataset.py
 __pycache__/
 ml/__pycache__/
+.vercel
+.env*

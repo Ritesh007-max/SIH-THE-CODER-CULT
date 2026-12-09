@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --prefix server && npm ci --prefix mobile --legacy-peer-deps",
+  "buildCommand": "cd server && npx prisma generate && npm run build && cd ../mobile && npx expo export --platform web",
+  "outputDirectory": "mobile/dist",
+  "functions": {
+    "api/index.js": { "includeFiles": "server/src/seed/master_unified_places.json" }
+  },
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": "/api/index" }
+  ]
+}

@@ -288,7 +288,7 @@ const detectedHostIp = expoHostUri ? expoHostUri.split(':')[0] : null;
 // On physical mobile devices (Expo Go), auto-resolve to dev machine LAN IP.
 export const API_BASE_URL = Platform.OS === 'web'
   ? (typeof window !== 'undefined' && window.location.hostname
-      ? `http://${window.location.hostname}:3000`
+      ? (__DEV__ ? `http://${window.location.hostname}:3000` : window.location.origin)
       : 'http://localhost:3000')
   : (detectedHostIp ? `http://${detectedHostIp}:3000` : 'http://localhost:3000');
 
